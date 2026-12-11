@@ -61,7 +61,6 @@ def main():
     tableau.setColumnCount(len(headers))
     tableau.setHorizontalHeaderLabels(headers) 
 
-    
     #///// mise en forme
 
     main_window = QWidget() 
