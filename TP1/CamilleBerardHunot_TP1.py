@@ -19,7 +19,13 @@ from pathlib import Path #permet de récupérer le nom du fichier en se basant s
 
 app = QApplication([]) #ici cela doit venir avant les widgets
 
-json_path = input("Donner le path du fichier Json") #mettre le lienpath 
+
+if len(sys.argv) < 2:
+    print("Error : Write json file path in argument.")
+    sys.exit(1)
+
+json_path = sys.argv[1] 
+
 
 def open_json():
 
@@ -145,19 +151,19 @@ for row in range(len(data)):
         row_value = data[row]
         key_variable = headers[column]
 
-        cell_values = row_value.get(key_variable) #obtenir la valeur d'une cellule en se basant sur la row et la column
+        cell_values = row_value.get(key_variable) 
 
-        values = QTableWidgetItem() #création d'un objet vide
-
-#ici on regarde si la value est un int/float ou un string, et défini en conséquence la variable values
-#Permet de considérer les nombres de la bonne facon pour le tri alphabétique
-        if isinstance(cell_values, (int,float)): #isinstance retourne vrai si un objet est du type entré dans le paramètre
+        if isinstance(cell_values, (int,float)):
+            values = QTableWidgetItem()
             values.setData(Qt.ItemDataRole.DisplayRole, cell_values)
+            tableau.setItem(row, column, values)
         else:
-            values = cell_values
 
-        tableau.setItem(row, column, QTableWidgetItem(values)) #permet de placé la value dans le tableau
+            tableau.setItem(row, column, QTableWidgetItem(cell_values)) 
+
+
         
 #>>>>> voir + fermeture de l'interface <<<<<<
+
 main_window.show()
-sys.exit(app.exec()) #important sinon la fenetre ne va jamais se fermer
+sys.exit(app.exec())
