@@ -41,6 +41,8 @@ def info_json(json_path, data):
     return (nom_fichier, size_ko, element_number)
 
 
+
+
 def main():
 
     if len(sys.argv) < 2:
@@ -81,6 +83,16 @@ def main():
     recherche_ligne.setPlaceholderText("Rechercher")
     recherche_box.addWidget(recherche_ligne)
     main_box.addLayout(recherche_box) 
+    recherche_ligne.textChanged.connect(recherche) #monter
+
+    main_box.addWidget(tableau)
+
+    #/////ajouter autres infos 
+
+    texte_info = QLabel(
+            f"Nom du fichier : {name}\ntaille : {size} ko \nQuantité : {element}")
+    main_box.addWidget(texte_info)
+
 
 
     def recherche(texte_cherche):
@@ -97,19 +109,8 @@ def main():
 
             tableau.setRowHidden(row, not texte_true)
 
-    recherche_ligne.textChanged.connect(recherche) #monter
-    
-
-    main_box.addWidget(tableau)
-
-    #/////ajouter autres infos 
-
-    texte_info = QLabel(
-        f"Nom du fichier : {name}\ntaille : {size} ko \nQuantité : {element}")
-    main_box.addWidget(texte_info)
 
     #////// Mettre les values dans nos cases 
-
     for row in range(len(data)):
         for column in range(len(headers)):
 
