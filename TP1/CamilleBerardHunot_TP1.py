@@ -97,7 +97,8 @@ def main():
 
             tableau.setRowHidden(row, not texte_true)
 
-    recherche_ligne.textChanged.connect(recherche)
+    recherche_ligne.textChanged.connect(recherche) #monter
+    
 
     main_box.addWidget(tableau)
 
